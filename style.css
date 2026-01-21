@@ -1,0 +1,102 @@
+:root {
+    --bg-color: #0a0a0b;
+    --card-bg: #141417;
+    --neon-cyan: #00f3ff;
+    --neon-magenta: #ff00ff;
+    --text-main: #f0f0f0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding-bottom: 50px;
+}
+
+/* Efecto de monitor antiguo */
+.scanline {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+    background: linear-gradient(180deg, #1a1a1d 0%, var(--bg-color) 100%);
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.glitch-line {
+    height: 2px;
+    width: 200px;
+    background: var(--neon-magenta);
+    margin: 10px auto;
+    box-shadow: 0 0 10px var(--neon-magenta);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.software-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid #333;
+    padding: 20px;
+    border-left: 4px solid var(--neon-cyan);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--neon-magenta);
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.btn-download {
+    text-decoration: none;
+    color: #000;
+    background: var(--neon-cyan);
+    padding: 10px 20px;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0% 30%);
+}
+
+.btn-download:hover {
+    background: var(--neon-magenta);
+    cursor: pointer;
+}
